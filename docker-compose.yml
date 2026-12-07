@@ -1,0 +1,38 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.0.15
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/data
+      - ./chroma/config.yaml:/config.yaml:ro
+
+  chromadb-ui:
+    build: https://github.com/BlackyDrum/chromadb-ui.git#main
+    ports:
+      - "8090:80"
+    depends_on:
+      - chroma
+
+  mongodb:
+    image: mongodb/mongodb-atlas-local:9.0.4
+    hostname: mongodb
+    environment:
+      - MONGODB_INITDB_ROOT_USERNAME=user
+      - MONGODB_INITDB_ROOT_PASSWORD=pass
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - db:/data/db
+      - configdb:/data/configdb
+      - mongot:/data/mongot
+
+# Keep the volume created by the existing hand-run container, so the tenant,
+# database and collection already in it survive the switch to Compose.
+volumes:
+  chroma-data:
+    external: true
+  db:
+  configdb:
+  mongot:

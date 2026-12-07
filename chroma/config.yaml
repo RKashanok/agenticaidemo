@@ -1,0 +1,4 @@
+persist_path: "/data"
+# chromadb-ui runs entirely in the browser and calls the Chroma HTTP API directly,
+# so Chroma must allow its origin. Add more origins here as needed.
+cors_allow_origins: ["http://localhost:8090"]
